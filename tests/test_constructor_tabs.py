@@ -11,19 +11,17 @@ class TestConstructorSections:
         Locators.TAB_SAUCES,
         Locators.TAB_FILLINGS
     ])
-    def test_constructor_tab_switching(self, driver, tab_locator):
+    def test_constructor_tab_switching(self, driver, reset_tab_focus, tab_locator):
         driver.get(Data.MAIN_URL)
 
-        # если в табе выбраны булки, переходим на др вкладку
-        if tab_locator == Locators.TAB_BUNS:
-            tab_sauces = WebDriverWait(driver, 5).until(EC.visibility_of_element_located(Locators.TAB_SAUCES))
-            tab_sauces.click()
-
+        # вызываем фикстуру, которая переключит таб, если мы на булках
+        reset_tab_focus(tab_locator)
+        
         # выбираем таргетную вкладку
         chosen_tab = WebDriverWait(driver, 5).until(EC.visibility_of_element_located(tab_locator))
         chosen_tab.click()
-
+    
         # ждем, пока поменяется класс 
-        WebDriverWait(driver,5).until(lambda x: 'current' in chosen_tab.get_attribute('class'))
-        assert "current" in chosen_tab.get_attribute('class')
+        WebDriverWait(driver,5).until(lambda x: 'tab_tab_type_current' in chosen_tab.get_attribute('class'))
+        assert "tab_tab_type_current" in chosen_tab.get_attribute('class')
             

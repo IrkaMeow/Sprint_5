@@ -45,9 +45,8 @@ def login_user(driver, registration_user):
         # забираем данные пользователя
         email = registration_user["email"]
         password = registration_user["password"]
-        # проверяем, что мы на странице авторизации
-        WebDriverWait(driver, 5).until(EC.url_contains('/login'))
-        assert driver.current_url == Data.LOGIN_URL
+        # ждем перехода на страницу авторизации
+        WebDriverWait(driver, 5).until(EC.url_contains(Data.LOGIN_URL))
 
         # заполняем поля и нажимаем войти
         email_input = WebDriverWait(driver, 5).until(EC.visibility_of_element_located(Locators.EMAIL_INPUT))
@@ -61,3 +60,17 @@ def login_user(driver, registration_user):
 
     # возвращаем функцию
     return _login
+
+# переключает таб со стартовых булок
+@pytest.fixture()
+def reset_tab_focus(driver):
+    def _reset(tab_locator): # передаем локатор внутрь функции
+        # если в табе выбраны булки, переходим на др вкладку
+        if tab_locator == Locators.TAB_BUNS:
+            tab_sauces = WebDriverWait(driver, 5).until(EC.visibility_of_element_located(Locators.TAB_SAUCES))
+            tab_sauces.click()
+
+    # возвращаем функцию
+    return _reset
+
+
